@@ -1,47 +1,18 @@
 #include <iostream>
-#include<vector>
+#include <map>
+#include <string>
 using namespace std;
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
+    string s;
+    cin>>s;
+    map<char, int> freq;
 
-    int t;
-    cin >> t;
-    while (t--) {
-        int n;
-        string s;
-        cin >> n >> s;
+    for (char c : s)
+        freq[c]++;
 
-        vector<bool> printed(n + 1, false);
-        vector<int> st;
+    for (const auto &entry : freq)
+        cout << entry.first << " -> " << entry.second << "\n";
 
-        for (int i = 1; i <= n; i++) {
-            char c = s[i - 1];
-            if (c == '1') {
-                st.push_back(i);
-            } else if (c == '2') {
-                if (!st.empty()) {
-                    printed[st.back()] = true;
-                    st.pop_back();
-                } else {
-                    printed[i] = true;
-                }
-            } else {
-                printed[i] = true;
-            }
-        }
-
-        vector<int> res;
-        for (int i = 1; i <= n; i++)
-            if (!printed[i]) res.push_back(i);
-
-        cout << res.size() << "\n";
-        for (size_t j = 0; j < res.size(); j++) {
-            if (j) cout << ' ';
-            cout << res[j];
-        }
-        cout << "\n";
-    }
     return 0;
 }
